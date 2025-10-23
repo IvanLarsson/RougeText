@@ -1,0 +1,58 @@
+{
+  "start_event_id": "intro_01",
+  "events": {
+	"intro_01": {
+	  "id": "intro_01",
+	  "text": "You awaken at a forest edge. A cold wind carries whispers.\n\nA narrow trail leads into the trees.",
+	  "choices": [
+		{
+		  "text": "Step onto the trail.",
+		  "effects": { "hp": 0 },
+		  "next": "wolf_01"
+		},
+		{
+		  "text": "Search the ground for supplies.",
+		  "effects": { "hp": 0 },
+		  "next": "find_ration_01"
+		},
+		{
+		  "text": "Sit and gather your thoughts (+1 HP).",
+		  "effects": { "hp": 1 },
+		  "next": "wolf_01"
+		}	
+	  ]
+	},
+	"find_ration_01": {
+	  "id": "find_ration_01",
+	  "text": "You find a stale ration. It’s not much, but it’s something.",
+	  "choices": [
+		{
+		  "text": "Take it and head into the trees.",
+		  "effects": { "hp": 0, "add_item": "ration" },
+		  "next": "wolf_01"
+		},
+		{
+		  "text": "Eat it now (+2 HP).",
+		  "effects": { "hp": 2 },
+		  "next": "wolf_01"
+		}
+	  ]
+	},
+	"wolf_01": {
+	  "id": "wolf_01",
+	  "text": "A starving wolf blocks the path, hackles raised.",
+	  "choices": [
+		{
+		  "text": "Approach carefully (start combat).",
+		  "effects": { "hp": 0, "start_combat": true },
+		  "next": "END" 
+		},
+		{
+		  "text": "Back away and look for another route.",
+		  "effects": { "hp": -1 },
+		  "next": "END"
+		}
+	  ]
+	}
+  }
+}
