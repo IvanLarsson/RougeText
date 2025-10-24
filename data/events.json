@@ -3,53 +3,166 @@
   "events": {
 	"intro_01": {
 	  "id": "intro_01",
-	  "text": "You awaken at a forest edge. A cold wind carries whispers.\n\nA narrow trail leads into the trees.",
+	  "biome": "forest",
+	  "text": "You awaken at the edge of a dark forest. A cold wind carries faint whispers through the trees.\n\nA narrow trail disappears into the shadows ahead.",
 	  "choices": [
 		{
 		  "text": "Step onto the trail.",
-		  "effects": { "hp": 0 },
-		  "next": "wolf_01"
+		  "effects": { "move": { "dx": 0, "dy": 1 } },
+		  "next": "wolf_encounter"
 		},
 		{
 		  "text": "Search the ground for supplies.",
-		  "effects": { "hp": 0 },
-		  "next": "find_ration_01"
+		  "effects": { "move": { "dx": -1, "dy": 0 } },
+		  "next": "find_ration"
 		},
 		{
 		  "text": "Sit and gather your thoughts (+1 HP).",
 		  "effects": { "hp": 1 },
-		  "next": "wolf_01"
-		}	
-	  ]
-	},
-	"find_ration_01": {
-	  "id": "find_ration_01",
-	  "text": "You find a stale ration. It’s not much, but it’s something.",
-	  "choices": [
-		{
-		  "text": "Take it and head into the trees.",
-		  "effects": { "hp": 0, "add_item": "ration" },
-		  "next": "wolf_01"
-		},
-		{
-		  "text": "Eat it now (+2 HP).",
-		  "effects": { "hp": 2 },
-		  "next": "wolf_01"
+		  "next": "wolf_encounter"
 		}
 	  ]
 	},
-	"wolf_01": {
-	  "id": "wolf_01",
-	  "text": "A starving wolf blocks the path, hackles raised.",
+
+	"find_ration": {
+	  "id": "find_ration",
+	  "biome": "forest",
+	  "text": "You rummage through the tall grass and find an old leather pouch containing a stale ration and a few coins.",
+	  "choices": [
+		{
+		  "text": "Take them and move on.",
+		  "effects": { "add_item": "ration", "gold": 3, "move": { "dx": 1, "dy": 0 } },
+		  "next": "wolf_encounter"
+		},
+		{
+		  "text": "Eat the ration now (+2 HP).",
+		  "effects": { "hp": 2, "move": { "dx": 1, "dy": 0 } },
+		  "next": "wolf_encounter"
+		}
+	  ]
+	},
+
+	"wolf_encounter": {
+	  "id": "wolf_encounter",
+	  "biome": "forest",
+	  "text": "A starving wolf emerges from the underbrush, growling low and blocking your path.",
 	  "choices": [
 		{
 		  "text": "Approach carefully (start combat).",
-		  "effects": { "hp": 0, "start_combat": true },
-		  "next": "END" 
+		  "effects": { "start_combat": true },
+		  "next": "forest_after_wolf"
 		},
 		{
-		  "text": "Back away and look for another route.",
-		  "effects": { "hp": -1 },
+		  "text": "Back away slowly (-1 HP).",
+		  "effects": { "hp": -1, "move": { "dx": -1, "dy": 0 } },
+		  "next": "side_path"
+		}
+	  ]
+	},
+
+	"forest_after_wolf": {
+	  "id": "forest_after_wolf",
+	  "biome": "forest",
+	  "text": "The wolf collapses, and the forest falls silent again.\n\nYou wipe your blade clean and catch your breath.",
+	  "choices": [
+		{
+		  "text": "Press on into the forest.",
+		  "effects": { "move": { "dx": 0, "dy": 1 } },
+		  "next": "bandit_encounter"
+		},
+		{
+		  "text": "Search the area for anything useful.",
+		  "effects": { "gold": 2, "move": { "dx": 0, "dy": 1 } },
+		  "next": "bandit_encounter"
+		}
+	  ]
+	},
+
+	"side_path": {
+	  "id": "side_path",
+	  "biome": "ruins",
+	  "text": "You find a narrow side path that leads to a small clearing. A half-buried chest glints under the dirt.",
+	  "choices": [
+		{
+		  "text": "Open the chest (it might be trapped).",
+		  "effects": { "hp": -1, "gold": 5, "move": { "dx": 1, "dy": 0 } },
+		  "next": "bandit_encounter"
+		},
+		{
+		  "text": "Ignore it and return to the trail.",
+		  "effects": { "move": { "dx": 1, "dy": 0 } },
+		  "next": "bandit_encounter"
+		}
+	  ]
+	},
+
+	"bandit_encounter": {
+	  "id": "bandit_encounter",
+	  "biome": "road",
+	  "text": "As you continue deeper, a bandit steps out from behind a tree, blade drawn. He grins wickedly.\n\n\"Your coin or your life.\"",
+	  "choices": [
+		{
+		  "text": "Fight the bandit.",
+		  "effects": { "start_combat": true },
+		  "next": "bandit_aftermath"
+		},
+		{
+		  "text": "Throw him some coins to escape (-3 gold).",
+		  "effects": { "gold": -3, "move": { "dx": 0, "dy": 1 } },
+		  "next": "ghost_clearing"
+		}
+	  ]
+	},
+
+	"bandit_aftermath": {
+	  "id": "bandit_aftermath",
+	  "biome": "road",
+	  "text": "The bandit slumps to the ground. You catch your breath and notice a strange chill in the air.",
+	  "choices": [
+		{
+		  "text": "Investigate the cold presence.",
+		  "effects": { "move": { "dx": 0, "dy": 1 } },
+		  "next": "ghost_clearing"
+		},
+		{
+		  "text": "Rest for a moment (+2 HP).",
+		  "effects": { "hp": 2, "move": { "dx": 0, "dy": 1 } },
+		  "next": "ghost_clearing"
+		}
+	  ]
+	},
+
+	"ghost_clearing": {
+	  "id": "ghost_clearing",
+	  "biome": "haunted",
+	  "text": "A clearing bathed in moonlight opens before you. A translucent figure drifts toward you—an ancient ghost bound to these woods.",
+	  "choices": [
+		{
+		  "text": "Stand your ground (fight the ghost).",
+		  "effects": { "start_combat": true },
+		  "next": "ending_escape"
+		},
+		{
+		  "text": "Flee the forest while you still can!",
+		  "effects": { "move": { "dx": 0, "dy": -1 } },
+		  "next": "ending_escape"
+		}
+	  ]
+	},
+
+	"ending_escape": {
+	  "id": "ending_escape",
+	  "biome": "road",
+	  "text": "You emerge from the forest as dawn breaks. The whispers fade, and the air feels lighter.\n\nYou survived the night.",
+	  "choices": [
+		{
+		  "text": "Reflect on your journey.",
+		  "effects": {},
+		  "next": "END"
+		},
+		{
+		  "text": "Vow to return one day.",
+		  "effects": {},
 		  "next": "END"
 		}
 	  ]

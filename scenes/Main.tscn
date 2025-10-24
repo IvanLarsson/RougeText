@@ -74,6 +74,22 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "Seed: -"
 
+[node name="GoldLabel" type="Label" parent="HUD"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Gold: 0"
+
+[node name="MapBtn" type="Button" parent="HUD"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Map"
+
+[node name="BagBtn" type="Button" parent="HUD"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Bag
+"
+
 [node name="CombatPanel" type="Panel" parent="."]
 unique_name_in_owner = true
 visible = false
@@ -102,7 +118,7 @@ layout_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
-text = "Combat (placeholder)"
+text = "Combat"
 
 [node name="CombatLog" type="RichTextLabel" parent="CombatPanel/CombatMargin/CombatVBox"]
 unique_name_in_owner = true
@@ -113,7 +129,181 @@ autowrap_mode = 2
 [node name="HSeparator" type="HSeparator" parent="CombatPanel/CombatMargin/CombatVBox"]
 layout_mode = 2
 
-[node name="CombatResolveBtn" type="Button" parent="CombatPanel/CombatMargin/CombatVBox"]
+[node name="CombatButtons" type="HBoxContainer" parent="CombatPanel/CombatMargin/CombatVBox"]
+layout_mode = 2
+
+[node name="AttackBtn" type="Button" parent="CombatPanel/CombatMargin/CombatVBox/CombatButtons"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Resolve & Continue"
+text = "Attack"
+
+[node name="DefendBtn" type="Button" parent="CombatPanel/CombatMargin/CombatVBox/CombatButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Defend"
+
+[node name="ItemBtn" type="Button" parent="CombatPanel/CombatMargin/CombatVBox/CombatButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Item"
+
+[node name="FleeBtn" type="Button" parent="CombatPanel/CombatMargin/CombatVBox/CombatButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Flee
+"
+
+[node name="HSeparator2" type="HSeparator" parent="CombatPanel/CombatMargin/CombatVBox"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CombatPanel/CombatMargin/CombatVBox"]
+layout_mode = 2
+
+[node name="PlayerLabel" type="Label" parent="CombatPanel/CombatMargin/CombatVBox/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "You: HP 10"
+
+[node name="EnemyLabel" type="Label" parent="CombatPanel/CombatMargin/CombatVBox/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Enemy: HP 5"
+
+[node name="LootPanel" type="Panel" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="LootPanel"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="LootVBox" type="VBoxContainer" parent="LootPanel/MarginContainer"]
+layout_mode = 2
+
+[node name="LootTitle" type="Label" parent="LootPanel/MarginContainer/LootVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Loot"
+
+[node name="LootBody" type="RichTextLabel" parent="LootPanel/MarginContainer/LootVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+fit_content = true
+autowrap_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="LootPanel/MarginContainer/LootVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="LootContinueBtn" type="Button" parent="LootPanel/MarginContainer/LootVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Take Loot & Continue"
+
+[node name="MapPanel" type="Panel" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MapPanel"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MapPanel/MarginContainer"]
+layout_mode = 2
+
+[node name="MapTitle" type="Label" parent="MapPanel/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Map"
+
+[node name="MapGrid" type="GridContainer" parent="MapPanel/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 5
+
+[node name="MapLegend" type="Label" parent="MapPanel/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Text: \"■ current  ■ discovered  □ unknown\""
+
+[node name="MapCloseBtn" type="Button" parent="MapPanel/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Close
+"
+
+[node name="InventoryPanel" type="Panel" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="InvMargin" type="MarginContainer" parent="InventoryPanel"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="InvVBox" type="VBoxContainer" parent="InventoryPanel/InvMargin"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="InvTitle" type="Label" parent="InventoryPanel/InvMargin/InvVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Inventory"
+
+[node name="InvList" type="ItemList" parent="InventoryPanel/InvMargin/InvVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+size_flags_vertical = 3
+same_column_width = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="InventoryPanel/InvMargin/InvVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="InvUseBtn" type="Button" parent="InventoryPanel/InvMargin/InvVBox/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Use"
+
+[node name="InvCloseBtn" type="Button" parent="InventoryPanel/InvMargin/InvVBox/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Close"
+
+[node name="InvHint" type="Label" parent="InventoryPanel/InvMargin/InvVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Use rations outside combat. Bombs are combat-only"

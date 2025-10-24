@@ -1,0 +1,22 @@
+{
+  "enemies": {
+	"wolf": {
+	  "name": "Wolf",
+	  "hp": 6,
+	  "atk": [1, 4],
+	  "ai": { "attack": 0.6, "defend": 0.3, "taunt": 0.1 }
+	},
+	"bandit": {
+	  "name": "Bandit",
+	  "hp": 8,
+	  "atk": [1, 5],
+	  "ai": { "attack": 0.7, "defend": 0.2, "taunt": 0.1 }
+	},
+	"ghost": {
+	  "name": "Ghost",
+	  "hp": 5,
+	  "atk": [0, 3],
+	  "ai": { "attack": 0.5, "defend": 0.1, "taunt": 0.4 }
+	}
+  }
+}
